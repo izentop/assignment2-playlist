@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Artist {
+  - name : String {readOnly}
+  - genre : String {readOnly}
+  - debutYear : int {readOnly}
+  + Artist(name : String, genre : String, debutYear : int)
+  + getName() : String
+  + getGenre() : String
+  + getDebutYear() : int
+  + isActiveIn(year : int) : boolean
+  + toString() : String
+}
+
+class Song {
+  - title : String {readOnly}
+  - artist : Artist {readOnly}
+  - seconds : int {readOnly}
+  - plays : int
+  - likes : int
+  + Song(title : String, artist : Artist, seconds : int)
+  + getTitle() : String
+  + getArtist() : Artist
+  + getSeconds() : int
+  + getPlays() : int
+  + getLikes() : int
+  + play() : void
+  + like() : boolean
+  + likeRate() : double
+  + duration() : String
+  + toString() : String
+}
+
+class Playlist {
+  - name : String {readOnly}
+  - songs : Song[] {readOnly}
+  - count : int
+  + Playlist(name : String, capacity : int)
+  + getName() : String
+  + getCount() : int
+  + getCapacity() : int
+  + add(s : Song) : boolean
+  + get(index : int) : Song
+  + remove(index : int) : Song
+  + moveUp(index : int) : boolean
+  + playAll() : void
+  + totalSeconds() : int
+  + mostPlayed() : Song
+  + getSongs() : Song[]
+  + toString() : String
+  + printReport() : void
+}
+
+Playlist "0..*" o-- "0..*" Song : contains >
+Song "0..*" --> "1" Artist : performed by >
+@enduml
